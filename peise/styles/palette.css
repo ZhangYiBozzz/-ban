@@ -1,0 +1,446 @@
+/* 新UI配色方案（蓝紫渐变基底） — WCAG 2.1 AA */
+:root {
+  /* 基础渐变（保持蓝紫基底，优化明度/饱和度与过渡自然性） */
+  --bg-gradient-start: #0F1733; /* HSL(225, 44%, 13%) */
+  --bg-gradient-mid:   #1B2150; /* HSL(232, 44%, 22%) */
+  --bg-gradient-end:   #2A1D57; /* HSL(258, 47%, 24%) */
+
+  /* 中性表面（用于卡片/面板） */
+  --surface-0: #0F1733; /* 背景基底 */
+  --surface-1: #141C3F; /* HSL(230, 48%, 16%) */
+  --surface-2: #1A2249; /* HSL(231, 46%, 20%) */
+  --surface-3: #212A55; /* HSL(231, 44%, 25%) */
+  --border:    #3B4A7B; /* HSL(225, 25%, 38%) */
+
+  /* 主色与状态色（优化亮度与饱和度，暗背景下保持高可读性） */
+  --primary: #3DA5FF;   /* RGB(61,165,255), HSL(209,100%,62%) */
+  --success: #2AD17E;   /* RGB(42,209,126), HSL(149,66%,49%) */
+  --warning: #F7B32B;   /* RGB(247,179,43), HSL(41,91%,57%) */
+  --danger:  #FF4D6D;   /* RGB(255,77,109), HSL(348,100%,65%) */
+  --info:    #00D4FF;   /* RGB(0,212,255), HSL(190,100%,50%) */
+  --accent-purple: #8A7CF7; /* RGB(138,124,247), HSL(248,90%,73%) */
+
+  /* 文本颜色（确保与背景≥4.5对比度） */
+  --text-primary:   #FFFFFF;      /* 纯白 */
+  --text-secondary: #CED3E4;      /* HSL(225,22%,85%) */
+  --text-muted:     #9FA8C7;      /* HSL(225,22%,65%) */
+  --text-inverse:   #0B1026;      /* HSL(230,50%,9%) */
+
+  /* 焦点与交互强调 */
+  --focus: #7DCEFF; /* 焦点可视样式 */
+
+  /* 图表配色（分类可区分且在暗背景下清晰） */
+  --chart-1: var(--primary);
+  --chart-2: var(--success);
+  --chart-3: #7DC3FF;  /* Primary浅色 */
+  --chart-4: #D56BEC;  /* 品红 */
+  --chart-5: var(--info);
+  --chart-6: var(--danger);
+}
+
+/* 自适应容器宽度 */
+.page { max-width: 1280px; margin: 0 auto; }
+
+/* 高对比度模式可选（示例） */
+.high-contrast {
+  --text-secondary: #E7EAFF;
+  --border: #5062A1;
+}
+
+/* 主题：新版（用于全局与对比容器） */
+.theme-new {
+  --bg-gradient-start: #0F1733;
+  --bg-gradient-mid:   #1B2150;
+  --bg-gradient-end:   #2A1D57;
+
+  --surface-0: #0F1733;
+  --surface-1: #141C3F;
+  --surface-2: #1A2249;
+  --surface-3: #212A55;
+  --border:    #3B4A7B;
+
+  --primary: #3DA5FF;
+  --success: #2AD17E;
+  --warning: #F7B32B;
+  --danger:  #FF4D6D;
+  --info:    #00D4FF;
+  --accent-purple: #8A7CF7;
+
+  --text-primary:   #FFFFFF;
+  --text-secondary: #CED3E4;
+  --text-muted:     #9FA8C7;
+  --text-inverse:   #0B1026;
+
+  --focus: #7DCEFF;
+
+  --chart-1: var(--primary);
+  --chart-2: var(--success);
+  --chart-3: #7DC3FF;
+  --chart-4: #D56BEC;
+  --chart-5: var(--info);
+  --chart-6: var(--danger);
+}
+
+/* 主题：旧版（尽量贴近现有产品配色，保持品牌调性） */
+.theme-legacy {
+  --bg-gradient-start: #0E1530; /* 更深的蓝紫 */
+  --bg-gradient-mid:   #172248;
+  --bg-gradient-end:   #1F2A5E;
+
+  --surface-0: #0E1530;
+  --surface-1: #121B3C;
+  --surface-2: #18224A;
+  --surface-3: #1E2A58;
+  --border:    #344673;
+
+  --primary: #4EA9FF;
+  --success: #31D17B;
+  --warning: #F6C44E;
+  --danger:  #FF5D74;
+  --info:    #4DC7FF;
+  --accent-purple: #7A6BF2;
+
+  --text-primary:   #FFFFFF;
+  --text-secondary: #CED3E4;
+  --text-muted:     #9FA8C7;
+  --text-inverse:   #0B1026;
+
+  --focus: #7DCEFF;
+
+  --chart-1: var(--primary);
+  --chart-2: var(--success);
+  --chart-3: #8DCBFF;
+  --chart-4: #C46BE8;
+  --chart-5: var(--info);
+  --chart-6: var(--danger);
+}
+
+/* 主题：Ocean（青蓝海洋） */
+.theme-ocean {
+  --bg-gradient-start: #0A1E2A;
+  --bg-gradient-mid:   #0F2F3F;
+  --bg-gradient-end:   #163A4A;
+
+  --surface-0: #0A1E2A;
+  --surface-1: #102836;
+  --surface-2: #143042;
+  --surface-3: #18374B;
+  --border:    #365C71;
+
+  --primary: #2BC0C9;   /* teal */
+  --success: #29D398;   /* green-teal */
+  --warning: #F2C14E;   /* amber */
+  --danger:  #FF5D7A;   /* rose */
+  --info:    #2DD8FF;   /* cyan */
+  --accent-purple: #7BC4FF; /* light blue accent */
+
+  --text-primary:   #FFFFFF;
+  --text-secondary: #CED3E4;
+  --text-muted:     #9FA8C7;
+  --text-inverse:   #0B1026;
+  --focus: #7DCEFF;
+
+  --chart-1: var(--primary);
+  --chart-2: var(--success);
+  --chart-3: #71D8E0;
+  --chart-4: #6BA9F2;
+  --chart-5: var(--info);
+  --chart-6: var(--danger);
+}
+
+/* 主题：Emerald（墨绿冷静） */
+.theme-emerald {
+  --bg-gradient-start: #0C1F14;
+  --bg-gradient-mid:   #0F2A19;
+  --bg-gradient-end:   #132F1E;
+
+  --surface-0: #0C1F14;
+  --surface-1: #12261C;
+  --surface-2: #163023;
+  --surface-3: #193628;
+  --border:    #3A5A4A;
+
+  --primary: #28C76F;   /* emerald green */
+  --success: #2AD17E;   /* standard success */
+  --warning: #F7B32B;   /* amber */
+  --danger:  #FF5D74;   /* rose */
+  --info:    #00D4FF;   /* cyan */
+  --accent-purple: #6BE3C1; /* mint accent */
+
+  --text-primary:   #FFFFFF;
+  --text-secondary: #CED3E4;
+  --text-muted:     #9FA8C7;
+  --text-inverse:   #0B1026;
+  --focus: #7DCEFF;
+
+  --chart-1: var(--primary);
+  --chart-2: var(--success);
+  --chart-3: #6FE6A8;
+  --chart-4: #9CD4FF;
+  --chart-5: var(--info);
+  --chart-6: var(--danger);
+}
+
+/* 主题：Sunset（暮霞暖色） */
+.theme-sunset {
+  --bg-gradient-start: #1A0F1F;
+  --bg-gradient-mid:   #2A1433;
+  --bg-gradient-end:   #3A1A45;
+
+  --surface-0: #1A0F1F;
+  --surface-1: #20152A;
+  --surface-2: #271A34;
+  --surface-3: #2E1F3E;
+  --border:    #604A7B;
+
+  --primary: #E76BF3;   /* warm magenta */
+  --success: #3CD26E;   /* green */
+  --warning: #FFB74D;   /* warm amber */
+  --danger:  #FF4D6D;   /* red pink */
+  --info:    #4FC3F7;   /* sky blue */
+  --accent-purple: #FF7D9C; /* coral accent */
+
+  --text-primary:   #FFFFFF;
+  --text-secondary: #E6DAF7; /* 更暖的次级文字以适配暖色背景 */
+  --text-muted:     #B7A9D0;
+  --text-inverse:   #0B1026;
+  --focus: #7DCEFF;
+
+  --chart-1: var(--primary);
+  --chart-2: var(--success);
+  --chart-3: #F6A7FF;
+  --chart-4: #FFC98E;
+  --chart-5: var(--info);
+  --chart-6: var(--danger);
+}
+
+/* 主题：Slate（中性深灰） */
+.theme-slate {
+  --bg-gradient-start: #0F1317;
+  --bg-gradient-mid:   #161B22;
+  --bg-gradient-end:   #1D2330;
+
+  --surface-0: #0F1317;
+  --surface-1: #121820;
+  --surface-2: #18202A;
+  --surface-3: #1E2833;
+  --border:    #3A4658;
+
+  --primary: #4EA9FF;   /* bright blue */
+  --success: #2AD17E;
+  --warning: #F2C14E;
+  --danger:  #FF5D74;
+  --info:    #7DC3FF;
+  --accent-purple: #9AA4FF; /* lavender accent */
+
+  --text-primary:   #FFFFFF;
+  --text-secondary: #CED3E4;
+  --text-muted:     #9FA8C7;
+  --text-inverse:   #0B1026;
+  --focus: #7DCEFF;
+
+  --chart-1: var(--primary);
+  --chart-2: var(--success);
+  --chart-3: #9ED0FF;
+  --chart-4: #B07CF8;
+  --chart-5: var(--info);
+  --chart-6: var(--danger);
+}
+
+/* 主题：Royal（皇家紫蓝） */
+.theme-royal {
+  --bg-gradient-start: #121233;
+  --bg-gradient-mid:   #1A1A50;
+  --bg-gradient-end:   #231F6A;
+
+  --surface-0: #121233;
+  --surface-1: #151741;
+  --surface-2: #1C2061;
+  --surface-3: #232574;
+  --border:    #4B4FA1;
+
+  --primary: #8A7CF7;   /* royal purple */
+  --success: #26D07C;
+  --warning: #F7B32B;
+  --danger:  #FF5D7A;
+  --info:    #5AB3FF;
+  --accent-purple: #C199FF; /* soft violet */
+
+  --text-primary:   #FFFFFF;
+  --text-secondary: #CED3E4;
+  --text-muted:     #A9B1DA;
+  --text-inverse:   #0B1026;
+  --focus: #7DCEFF;
+
+  --chart-1: var(--primary);
+  --chart-2: var(--success);
+  --chart-3: #B0A7FF;
+  --chart-4: #6E8BFF;
+  --chart-5: var(--info);
+  --chart-6: var(--danger);
+}
+
+/* 主题：BlueSky（蔚蓝天空） — 纯蓝背景梯度 */
+.theme-bluesky {
+  --bg-gradient-start: #0D1F3D; /* 深蓝 */
+  --bg-gradient-mid:   #142A54; /* 中蓝 */
+  --bg-gradient-end:   #1C3566; /* 略亮的蓝 */
+
+  --surface-0: #0D1F3D;
+  --surface-1: #13264B;
+  --surface-2: #183055;
+  --surface-3: #1D3860;
+  --border:    #41628C;
+
+  --primary: #3DA5FF;   /* 亮蓝 */
+  --success: #2AD17E;
+  --warning: #F7B32B;
+  --danger:  #FF4D6D;
+  --info:    #00D4FF;
+  --accent-purple: #78B0FF; /* 蓝色强调 */
+
+  --text-primary:   #FFFFFF;
+  --text-secondary: #CED3E4;
+  --text-muted:     #9FA8C7;
+  --text-inverse:   #0B1026;
+  --focus: #7DCEFF;
+
+  --chart-1: var(--primary);
+  --chart-2: var(--success);
+  --chart-3: #7DC3FF;
+  --chart-4: #6E8BFF;
+  --chart-5: var(--info);
+  --chart-6: var(--danger);
+}
+
+/* 主题：Azure（湛蓝） — 偏青的蓝背景 */
+.theme-azure {
+  --bg-gradient-start: #0A2033;
+  --bg-gradient-mid:   #102A47;
+  --bg-gradient-end:   #16335A;
+
+  --surface-0: #0A2033;
+  --surface-1: #11263F;
+  --surface-2: #163051;
+  --surface-3: #1B3860;
+  --border:    #3F5E88;
+
+  --primary: #1EA7FF;   /* Azure 主蓝 */
+  --success: #27D08F;
+  --warning: #FDB64D;
+  --danger:  #FF4F6F;
+  --info:    #3BC8FF;
+  --accent-purple: #78B0FF;
+
+  --text-primary:   #FFFFFF;
+  --text-secondary: #CED3E4;
+  --text-muted:     #9FA8C7;
+  --text-inverse:   #0B1026;
+  --focus: #7DCEFF;
+
+  --chart-1: var(--primary);
+  --chart-2: var(--success);
+  --chart-3: #72CCFF;
+  --chart-4: #5AA7FF;
+  --chart-5: var(--info);
+  --chart-6: var(--danger);
+}
+
+/* 主题：DeepBlue（深邃蓝） — 更深的蓝背景 */
+.theme-deepblue {
+  --bg-gradient-start: #0A1528;
+  --bg-gradient-mid:   #0F1F3A;
+  --bg-gradient-end:   #142647;
+
+  --surface-0: #0A1528;
+  --surface-1: #0E1D35;
+  --surface-2: #142545;
+  --surface-3: #182B50;
+  --border:    #37537A;
+
+  --primary: #4EA9FF;   /* 明亮主蓝 */
+  --success: #2AD17E;
+  --warning: #F2C14E;
+  --danger:  #FF5D74;
+  --info:    #7DC3FF;
+  --accent-purple: #6E8BFF;
+
+  --text-primary:   #FFFFFF;
+  --text-secondary: #CED3E4;
+  --text-muted:     #9FA8C7;
+  --text-inverse:   #0B1026;
+  --focus: #7DCEFF;
+
+  --chart-1: var(--primary);
+  --chart-2: var(--success);
+  --chart-3: #9ED0FF;
+  --chart-4: #6E8BFF;
+  --chart-5: var(--info);
+  --chart-6: var(--danger);
+}
+
+/* 主题：Cobalt（钴蓝） — 鲜明的钴蓝背景 */
+.theme-cobalt {
+  --bg-gradient-start: #0B1636;
+  --bg-gradient-mid:   #122353;
+  --bg-gradient-end:   #182A66;
+
+  --surface-0: #0B1636;
+  --surface-1: #12204A;
+  --surface-2: #16295A;
+  --surface-3: #1B316A;
+  --border:    #35508A;
+
+  --primary: #3D8BFF;   /* 钴蓝主色 */
+  --success: #2AD17E;
+  --warning: #F2C14E;
+  --danger:  #FF5D74;
+  --info:    #5AB3FF;
+  --accent-purple: #6E8BFF;
+
+  --text-primary:   #FFFFFF;
+  --text-secondary: #CED3E4;
+  --text-muted:     #9FA8C7;
+  --text-inverse:   #0B1026;
+  --focus: #7DCEFF;
+
+  --chart-1: var(--primary);
+  --chart-2: var(--success);
+  --chart-3: #8CB9FF;
+  --chart-4: #9AA4FF;
+  --chart-5: var(--info);
+  --chart-6: var(--danger);
+}
+
+/* 主题：Sapphire（宝石蓝） — 高饱和蓝背景 */
+.theme-sapphire {
+  --bg-gradient-start: #0E1E3C;
+  --bg-gradient-mid:   #17305A;
+  --bg-gradient-end:   #1D3A6E;
+
+  --surface-0: #0E1E3C;
+  --surface-1: #152749;
+  --surface-2: #1A3159;
+  --surface-3: #203A69;
+  --border:    #3E5C8E;
+
+  --primary: #2F9BFF;   /* 宝石蓝主色 */
+  --success: #26D07C;
+  --warning: #F7B32B;
+  --danger:  #FF5D7A;
+  --info:    #5AB3FF;
+  --accent-purple: #78B0FF;
+
+  --text-primary:   #FFFFFF;
+  --text-secondary: #CED3E4;
+  --text-muted:     #9FA8C7;
+  --text-inverse:   #0B1026;
+  --focus: #7DCEFF;
+
+  --chart-1: var(--primary);
+  --chart-2: var(--success);
+  --chart-3: #7DC3FF;
+  --chart-4: #6E8BFF;
+  --chart-5: var(--info);
+  --chart-6: var(--danger);
+}

@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>新UI配色方案预览 – 蓝紫渐变基底（WCAG AA）</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/palette.css" />
+    <style>
+      html, body { height: 100%; }
+      body {
+        margin: 0;
+        font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+        color: var(--text-primary);
+        background: radial-gradient(1200px 600px at 10% 0%, rgba(77,96,255,0.08), transparent 60%),
+                    linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-mid) 55%, var(--bg-gradient-end) 100%);
+      }
+      .page {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+        padding: 24px;
+      }
+      header .title {
+        font-size: 20px;
+        font-weight: 600;
+        letter-spacing: 0.2px;
+      }
+      .toolbar {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+      }
+      .env-select {
+        padding: 8px 12px;
+        background: var(--surface-2);
+        border: 1px solid var(--border);
+        color: var(--text-secondary);
+        border-radius: 8px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(12, 1fr);
+        gap: 16px;
+      }
+      .card {
+        background: color-mix(in oklab, var(--surface-2), var(--surface-3) 40%);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+        padding: 16px;
+      }
+      .kpis { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+      .kpi {
+        border-radius: 14px;
+        padding: 18px 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        color: var(--text-inverse);
+      }
+      .kpi .value { font-size: 32px; font-weight: 700; }
+      .kpi .label { font-size: 13px; font-weight: 600; opacity: 0.9; }
+      .kpi.primary { background: linear-gradient(180deg, color-mix(in oklab, var(--primary), white 10%), var(--primary)); }
+      .kpi.success { background: linear-gradient(180deg, color-mix(in oklab, var(--success), white 8%), var(--success)); }
+      .kpi.warning { background: linear-gradient(180deg, color-mix(in oklab, var(--warning), white 8%), var(--warning)); }
+      .kpi.danger  { background: linear-gradient(180deg, color-mix(in oklab, var(--danger), white 10%), var(--danger)); }
+
+      .section-title { font-size: 16px; font-weight: 600; margin-bottom: 12px; color: var(--text-secondary); }
+
+      .mini-tabs { display:flex; gap:8px; margin-bottom: 10px; }
+      .mini-tabs .tab { padding: 6px 10px; border-radius: 8px; border: 1px solid var(--border); color: var(--text-secondary); background: var(--surface-1); cursor: default; }
+      .mini-tabs .tab.active { color: var(--text-primary); border-color: color-mix(in oklab, var(--primary), white 30%); }
+
+      .charts { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+      .chart-card { padding: 16px; }
+      .donut {
+        width: 148px; height: 148px; margin: 0 auto 8px; border-radius: 50%;
+        background: conic-gradient(var(--chart-1) 0 30%, var(--chart-2) 30% 55%, var(--chart-3) 55% 75%, var(--chart-6) 75% 100%);
+        position: relative;
+      }
+      .donut::after { content:""; position:absolute; inset: 24px; border-radius:50%; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--border); }
+      .legend { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; font-size:12px; color: var(--text-muted); }
+      .legend i { display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:6px; }
+
+      .spec { grid-column: 1 / -1; }
+      table { width:100%; border-collapse: collapse; }
+      th, td { border: 1px solid var(--border); padding: 8px; font-size: 12px; }
+      th { background: var(--surface-3); color: var(--text-secondary); text-align: left; }
+      td.sample { width: 180px; }
+      .swatch { width: 120px; height: 24px; border-radius: 6px; border:1px solid var(--border); }
+
+      .ui-examples { grid-column: 1 / -1; display:grid; grid-template-columns: repeat(12, 1fr); gap:16px; }
+      .group { grid-column: span 3; }
+      .btn {
+        display:inline-flex; align-items:center; gap:8px; padding:10px 14px; border-radius:10px; border:1px solid transparent; font-weight:600; cursor:pointer;
+      }
+      .btn.primary  { background: var(--primary);  color: var(--text-inverse); }
+      .btn.success  { background: var(--success);  color: var(--text-inverse); }
+      .btn.warning  { background: var(--warning);  color: var(--text-inverse); }
+      .btn.danger   { background: var(--danger);   color: var(--text-inverse); }
+      .btn.info     { background: var(--info);     color: var(--text-inverse); }
+      .btn.outline  { background: transparent; border-color: var(--primary); color: var(--text-secondary); }
+      /* 交互状态统一：hover轻微提亮，active轻微压暗，focus使用统一焦点色 */
+      .btn:hover    { filter: brightness(1.06) contrast(1.02); }
+      .btn:active   { filter: brightness(0.94) contrast(1.05); }
+      .btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+      .typography { display:flex; flex-direction:column; gap:8px; }
+      .t1 { font-size: 22px; font-weight: 700; }
+      .t2 { font-size: 17px; font-weight: 600; color: var(--text-secondary); }
+      .t3 { font-size: 14px; color: var(--text-muted); }
+      .badge { display:inline-flex; align-items:center; gap:6px; padding:4px 8px; border-radius: 999px; font-weight:600; }
+      .badge.success { background: color-mix(in oklab, var(--success), white 18%); color: var(--text-inverse); }
+      .badge.warning { background: color-mix(in oklab, var(--warning), white 18%); color: var(--text-inverse); }
+      .badge.danger  { background: color-mix(in oklab, var(--danger), white 18%); color: var(--text-inverse); }
+
+      footer { color: var(--text-muted); font-size: 12px; margin-top: 16px; }
+
+      .env-bright { filter: brightness(1.08) contrast(1.05) saturate(1.02); }
+      .env-dim    { filter: brightness(0.90) contrast(1.05) saturate(1.08); }
+    </style>
+  </head>
+  <body class="theme-new">
+    <div class="page" id="pageRoot">
+      <header class="card" style="padding:16px 16px 8px;">
+        <div style="display:flex; align-items:center; justify-content:space-between;">
+          <div class="title">重点工作督办落实平台 · 新配色方案预览</div>
+          <div class="toolbar">
+            <label for="env">显示环境：</label>
+            <select id="env" class="env-select" aria-label="光照环境选择">
+              <option value="normal">标准</option>
+              <option value="bright">明亮环境</option>
+              <option value="dim">昏暗环境</option>
+            </select>
+            <label for="themeChoice" style="margin-left:12px;">配色版本：</label>
+            <select id="themeChoice" class="env-select" aria-label="配色版本选择">
+              <option value="new">新版</option>
+              <option value="legacy">旧版</option>
+              <option value="ocean">Ocean（青蓝海洋）</option>
+              <option value="emerald">Emerald（墨绿冷静）</option>
+              <option value="sunset">Sunset（暮霞暖色）</option>
+              <option value="slate">Slate（中性深灰）</option>
+              <option value="royal">Royal（皇家紫蓝）</option>
+              <option value="bluesky">BlueSky（蔚蓝天空）</option>
+              <option value="azure">Azure（湛蓝）</option>
+              <option value="deepblue">DeepBlue（深邃蓝）</option>
+              <option value="cobalt">Cobalt（钴蓝）</option>
+              <option value="sapphire">Sapphire（宝石蓝）</option>
+            </select>
+          </div>
+        </div>
+      </header>
+
+      <section class="kpis">
+        <div class="kpi primary" aria-label="任务总数">
+          <div class="label">任务总数</div>
+          <div class="value">666</div>
+        </div>
+        <div class="kpi success" aria-label="正常推进">
+          <div class="label">正常推进</div>
+          <div class="value">553</div>
+        </div>
+        <div class="kpi warning" aria-label="偏离任务">
+          <div class="label">偏离任务</div>
+          <div class="value">66</div>
+        </div>
+        <div class="kpi danger" aria-label="超期任务">
+          <div class="label">超期任务</div>
+          <div class="value">47</div>
+        </div>
+      </section>
+
+      <section class="charts">
+        <div class="card chart-card">
+          <div class="section-title">阶段达成率</div>
+          <div class="donut"></div>
+          <div class="legend">
+            <span><i style="background:var(--chart-1)"></i>已完成</span>
+            <span><i style="background:var(--chart-2)"></i>进行中</span>
+            <span><i style="background:var(--chart-3)"></i>待开始</span>
+            <span><i style="background:var(--chart-6)"></i>风险</span>
+          </div>
+        </div>
+        <div class="card chart-card">
+          <div class="section-title">民生类</div>
+          <div class="donut" style="background: conic-gradient(var(--chart-2) 0 35%, var(--chart-1) 35% 68%, var(--chart-4) 68% 85%, var(--chart-6) 85% 100%);"></div>
+          <div class="legend">
+            <span><i style="background:var(--chart-2)"></i>进行中</span>
+            <span><i style="background:var(--chart-1)"></i>已完成</span>
+            <span><i style="background:var(--chart-4)"></i>待评估</span>
+            <span><i style="background:var(--chart-6)"></i>风险</span>
+          </div>
+        </div>
+        <div class="card chart-card">
+          <div class="section-title">风险与稳定</div>
+          <div class="donut" style="background: conic-gradient(var(--chart-3) 0 25%, var(--chart-2) 25% 55%, var(--chart-5) 55% 85%, var(--chart-6) 85% 100%);"></div>
+          <div class="legend">
+            <span><i style="background:var(--chart-3)"></i>待开始</span>
+            <span><i style="background:var(--chart-2)"></i>进行中</span>
+            <span><i style="background:var(--chart-5)"></i>信息</span>
+            <span><i style="background:var(--chart-6)"></i>风险</span>
+          </div>
+        </div>
+        <div class="card chart-card">
+          <div class="section-title">安全生产</div>
+          <div class="donut" style="background: conic-gradient(var(--chart-1) 0 50%, var(--chart-2) 50% 80%, var(--chart-3) 80% 93%, var(--chart-6) 93% 100%);"></div>
+          <div class="legend">
+            <span><i style="background:var(--chart-1)"></i>已完成</span>
+            <span><i style="background:var(--chart-2)"></i>进行中</span>
+            <span><i style="background:var(--chart-3)"></i>待开始</span>
+            <span><i style="background:var(--chart-6)"></i>风险</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="card spec">
+        <div class="section-title">配色方案规范（HEX / RGB / HSL）及WCAG 2.1 AA对比度</div>
+        <table aria-label="颜色参数表">
+          <thead>
+            <tr>
+              <th>名称</th>
+              <th class="sample">示例</th>
+              <th>HEX</th>
+              <th>RGB</th>
+              <th>HSL</th>
+              <th>与白色文字对比度</th>
+            </tr>
+          </thead>
+          <tbody id="specTable"></tbody>
+        </table>
+        <div id="contrastNote" style="margin-top:8px; font-size:12px; color:var(--text-muted);"></div>
+        <div id="themeNote" style="margin-top:6px; font-size:12px; color:var(--text-secondary);">当前版本：新版</div>
+      </section>
+      
+      <section class="card" id="compareSection">
+        <div class="section-title">新旧配色对比图（保持布局和文案不变，仅更换颜色变量）</div>
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:16px;">
+          <div class="preview theme-legacy" style="padding:12px; border-radius:12px; background: linear-gradient(135deg, var(--bg-gradient-start), var(--bg-gradient-end));">
+            <div class="section-title" style="color:var(--text-secondary);">旧版配色</div>
+            <div class="kpis">
+              <div class="kpi primary"><div class="label">任务总数</div><div class="value">666</div></div>
+              <div class="kpi success"><div class="label">正常推进</div><div class="value">553</div></div>
+              <div class="kpi warning"><div class="label">偏离任务</div><div class="value">66</div></div>
+              <div class="kpi danger"><div class="label">超期任务</div><div class="value">47</div></div>
+            </div>
+          </div>
+          <div id="previewRight" class="preview theme-new" style="padding:12px; border-radius:12px; background: linear-gradient(135deg, var(--bg-gradient-start), var(--bg-gradient-end));">
+            <div class="section-title" style="color:var(--text-secondary);">新版配色</div>
+            <div class="kpis">
+              <div class="kpi primary"><div class="label">任务总数</div><div class="value">666</div></div>
+              <div class="kpi success"><div class="label">正常推进</div><div class="value">553</div></div>
+              <div class="kpi warning"><div class="label">偏离任务</div><div class="value">66</div></div>
+              <div class="kpi danger"><div class="label">超期任务</div><div class="value">47</div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card ui-examples">
+        <div class="group">
+          <div class="section-title">按钮（状态色）</div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn primary">主要操作</button>
+            <button class="btn success">正常</button>
+            <button class="btn warning">提醒</button>
+            <button class="btn danger">警告</button>
+            <button class="btn info">信息</button>
+            <button class="btn outline">次要操作</button>
+          </div>
+        </div>
+
+        <div class="group">
+          <div class="section-title">文字层级</div>
+          <div class="typography">
+            <div class="t1">一级标题 · 对比度≥ 7（白字对深色背景）</div>
+            <div class="t2">二级标题 · 对比度≥ 4.5</div>
+            <div class="t3">正文/说明文字 · 对比度≥ 4.5；禁用与提示使用muted色</div>
+          </div>
+        </div>
+
+        <div class="group">
+          <div class="section-title">标签/徽标</div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <span class="badge success">已完成</span>
+            <span class="badge warning">偏离</span>
+            <span class="badge danger">超期</span>
+          </div>
+        </div>
+
+        <div class="group">
+          <div class="section-title">输入/控件</div>
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <input aria-label="搜索" placeholder="搜索…" style="padding:10px 12px; border-radius:10px; border:1px solid var(--border); background: var(--surface-1); color: var(--text-primary);" />
+            <select aria-label="下拉示例" style="padding:10px 12px; border-radius:10px; border:1px solid var(--border); background: var(--surface-1); color: var(--text-secondary);">
+              <option>选项A</option>
+              <option>选项B</option>
+              <option>选项C</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <footer class="card">
+        说明：本预览展示了新的蓝紫渐变底色与系统化配色（主色/辅助/中性/状态色），并内置对比度校验。页面右上角可切换不同光照环境，以模拟显示效果。
+      </footer>
+    </div>
+
+    <script src="scripts/contrast.js"></script>
+    <script>
+      // 光照环境模拟
+      const envSelect = document.getElementById('env');
+      const root = document.getElementById('pageRoot');
+      envSelect.addEventListener('change', () => {
+        root.classList.remove('env-bright', 'env-dim');
+        if (envSelect.value === 'bright') root.classList.add('env-bright');
+        if (envSelect.value === 'dim') root.classList.add('env-dim');
+      });
+
+      // 主题切换（旧/新），不改变布局与文案，仅作用于颜色变量
+      const themeSelect = document.getElementById('themeChoice');
+      const themeNote = document.getElementById('themeNote');
+      function setTheme(value){
+        document.body.classList.remove('theme-new','theme-legacy','theme-ocean','theme-emerald','theme-sunset','theme-slate','theme-royal');
+        document.body.classList.remove('theme-bluesky','theme-azure','theme-deepblue','theme-cobalt','theme-sapphire');
+        const cls = 'theme-' + (value || 'new');
+        document.body.classList.add(cls);
+        const previewRight = document.getElementById('previewRight');
+        previewRight.className = 'preview ' + cls;
+        themeNote.textContent = '当前版本：' + (themeSelect.options[themeSelect.selectedIndex]?.text || '新版');
+        const titleEl = previewRight.querySelector('.section-title');
+        if(titleEl){ titleEl.textContent = (themeSelect.options[themeSelect.selectedIndex]?.text || '新版配色'); }
+        // 触发规范表的重建（对比度基于当前主题的变量）
+        if(window.rebuildSpecTable) window.rebuildSpecTable();
+      }
+      themeSelect.addEventListener('change', () => setTheme(themeSelect.value));
+      setTheme(themeSelect.value);
+    </script>
+  </body>
+</html>
